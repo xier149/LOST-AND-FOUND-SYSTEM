@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/header') %>
+    <title>Report Lost Item</title>
+    <link rel="stylesheet" href="/css/itemadd.css">
+    <link rel="stylesheet" href="/css/index.css">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <%- include('partials/head') %>
+    
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1><i class="bi bi-plus-circle"></i> Report Lost Item</h1>
+            <p class="subtitle">Help us find your lost item by providing detailed information</p>
+        </div>
+
+        <!-- Back Link -->
+        <a href="/itemlist" class="back-link">
+            <i class="bi bi-arrow-left"></i> Back to Item List
+        </a>
+
+        <!-- Error Message -->
+        <% if (error) { %>
+            <div class="error-message">
+                <i class="bi bi-exclamation-triangle"></i> <%= error %>
+            </div>
+        <% } %>
+
+        <!-- User Info Card -->
+        <div class="user-info">
+            <p>
+                <i class="bi bi-person-circle"></i> 
+                <span>Reporting as: <strong><%= user.full_name %></strong></span>
+                <i class="bi bi-house"></i> 
+                <span>Room: <strong><%= user.room_num %></strong></span>
+                <i class="bi bi-envelope"></i> 
+                <span>Email: <strong><%= user.email %></strong></span>
+            </p>
+        </div>
+
+        <!-- Form Container -->
+        <div class="form-container">
+            <form action="/itemadd" method="POST" enctype="multipart/form-data">
+                <!-- Item Name -->
+                <div class="form-group">
+                    <label for="name">
+                        <i class="bi bi-tag"></i> Item Name
+                    </label>
+                    <input type="text" id="name" name="name" placeholder="Enter the name of your lost item" required>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group">
+                    <label for="location">
+                        <i class="bi bi-geo-alt"></i> Last Seen Location
+                    </label>
+                    <input type="text" id="location" name="location" placeholder="Where did you last see this item?" required>
+                </div>
+
+                <!-- Date Lost -->
+                <div class="form-group">
+                    <label for="date_reported">
+                        <i class="bi bi-calendar-event"></i> Date Lost
+                    </label>
+                    <input type="date" id="date_reported" name="date_reported" required>
+                </div>
+
+                <!-- Classification -->
+                <div class="form-group">
+                    <label for="classification_id">
+                        <i class="bi bi-folder"></i> Item Classification
+                    </label>
+                    <select id="classification_id" name="classification_id" required>
+                        <option value="">Select item category</option>
+                        <% classifications.forEach(classification => { %>
+                            <option value="<%= classification.classification_id %>"><%= classification.name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label for="picture">
+                        <i class="bi bi-image"></i> Upload Image
+                    </label>
+                    <div class="file-upload">
+                        <input type="file" id="picture" name="picture" accept="image/*">
+                        <label for="picture" class="file-upload-label">
+                            <i class="bi bi-cloud-upload"></i>
+                            <span>Choose an image or drag it here</span>
+                        </label>
+                    </div>
+                    <div class="image-preview">
+                        <img id="preview" src="#" alt="Image Preview" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+                    <i class="bi bi-send"></i> Report Lost Item
+                </button>
+            </form>
+        </div>
+    </div>
+
+    </div>
+
+      <footer class="bg-dark text-white pt-1 pb-1 mt-0">
+        <div class="container text-md-left">
+          <div class="row text-md-left">
+            <!-- Brand and Description -->
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">PNPh Lost and Found</h6>
+              <p class="mb-0 small">
+                Reuniting people with their lost items. Fast, easy, and secure.
+              </p>
+            </div>
+      
+            <!-- Quick Links -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Quick Links</h6>
+              <p class="mb-0 small"><a href="/" class="text-white text-decoration-none">Home</a></p>
+              <p class="mb-0 small"><a href="/itemlist" class="text-white text-decoration-none">Items</a></p>
+              <p class="mb-0 small"><a href="/itemadd" class="text-white text-decoration-none">Report Lost</a></p>
+              <p class="mb-0 small"><a href="/itemupdate" class="text-white text-decoration-none">Update Item</a></p>
+            </div>
+      
+            <!-- Contact -->
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Contact</h6>
+              <p class="mb-0 small"><i class="bi bi-envelope me-1"></i> group3@findmystuff.com</p>
+              <p class="mb-0 small"><i class="bi bi-telephone me-1"></i> +123 456 7890</p>
+              <p class="mb-0 small"><i class="bi bi-geo-alt me-1"></i> Cebu, City</p>
+            </div>
+      
+            <!-- Social -->
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-0 text-center">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Follow Us</h6>
+              <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+      
+          <hr class="mb-0 mt-1" style="border-color: rgba(255,255,255,0.1);">
+      
+          <div class="row align-items-center">
+            <div class="col-md-7 col-lg-8">
+              <p class="text-center text-md-start mb-0 small">
+                © <%= new Date().getFullYear() %> FindMyStuff. All Rights Reserved.
+              </p>
+            </div>
+            <div class="col-md-5 col-lg-4">
+              <p class="text-center text-md-end mb-0 small">
+                <a href="#" class="text-warning text-decoration-none">Privacy Policy</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Image Preview Script -->
+    <script>
+        const fileInput = document.getElementById('picture');
+        const preview = document.getElementById('preview');
+        const fileLabel = document.querySelector('.file-upload-label');
+
+        fileInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    fileLabel.innerHTML = `<i class="bi bi-check-circle"></i> <span>${file.name} selected</span>`;
+                    fileLabel.style.background = 'linear-gradient(135deg, rgba(67, 233, 123, 0.2), rgba(79, 172, 254, 0.2))';
+                    fileLabel.style.color = '#43e97b';
+                };
+                reader.readAsDataURL(file);
+            } else {
+                preview.src = "#";
+                preview.style.display = 'none';
+                fileLabel.innerHTML = `<i class="bi bi-cloud-upload"></i> <span>Choose an image or drag it here</span>`;
+                fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1))';
+                fileLabel.style.color = 'var(--primary-color)';
+            }
+        });
+
+        // Drag and drop functionality
+        const fileUpload = document.querySelector('.file-upload');
+
+        fileUpload.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.3), rgba(118, 75, 162, 0.3))';
+            fileLabel.style.transform = 'scale(1.02)';
+        });
+
+        fileUpload.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1))';
+            fileLabel.style.transform = 'scale(1)';
+        });
+
+        fileUpload.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                fileInput.files = files;
+                fileInput.dispatchEvent(new Event('change'));
+            }
+            fileLabel.style.background = 'linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1))';
+            fileLabel.style.transform = 'scale(1)';
+        });
+    </script>
+</body>
+</html>

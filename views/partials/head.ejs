@@ -1,0 +1,27 @@
+<nav style="background-color:#04364a;">
+        <a class="navbar-brand d-flex align-items-center" href="/">
+            <img src="/img/favicon.png" id="logo" alt="logo" style="height: 50px;" class="me-2">
+            <span style="color: white;">PNPh </span><span style = "color: #ff8c00; font-family: Poppins, sans-serif;"> Lost and Found</span>
+        </a>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <a href="/" style =" background-color: #3498db; color: white;"><i class="bi bi-house"></i> Home</a>
+                <a href="/itemlist" style =" background-color: #27ae60; color: white;"><i class="bi bi-list-ul"></i> Item List</a>
+            </div>
+            
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <% if (user) { %>
+                    <a href="/itemadd" style =" background-color: #f39c12; color: white;"><i class="bi bi-plus-circle"></i> Report Lost Item</a>
+                    <a href="/logout" style =" background-color: #c0392b; color: white;"><i class="bi bi-box-arrow-right"></i> Logout</a>
+                    <span style="color: var(--primary-color); font-weight: 600; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: 20px;">
+                        <i class="bi bi-person-circle"></i> <%= user.full_name %>
+                    </span>
+                <% } else { %>
+                    <a href="/login" class="auth-link"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+                    <a href="/signup" class="auth-link"><i class="bi bi-person-plus"></i> Signup</a>
+                <% } %>
+            </div>
+        </div>
+    </nav>
+    

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up - PNPh Lost and Found</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your account for PNPh Lost and Found system">
+    <meta name="keywords" content="signup, registration, lost and found, PNPh">
+    <meta name="author" content="PNPh Students">
+    <link rel="icon" href="/img/favicon.png">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --accent-color: #ff8c00;
+            --success-color: #43e97b;
+            --error-color: #ff6b6b;
+            --text-color: #333;
+            --light-text: #666;
+            --background: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation Styles */
+        nav {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .navbar-brand {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand img {
+            height: 50px;
+            border-radius: 8px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            color: var(--white);
+        }
+
+        .auth-link {
+            background: rgba(255, 140, 0, 0.2);
+            border: 1px solid rgba(255, 140, 0, 0.3);
+        }
+
+        .auth-link:hover {
+            background: rgba(255, 140, 0, 0.3);
+            border-color: rgba(255, 140, 0, 0.5);
+        }
+
+        /* Signup Container */
+        .signup-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .signup-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .signup-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--secondary-color));
+        }
+
+        .signup-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .signup-header h1 {
+            color: var(--text-color);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .signup-header p {
+            color: var(--light-text);
+            font-size: 1rem;
+        }
+
+        .signup-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 20px rgba(67, 233, 123, 0.3);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: var(--white);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .signup-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--success-color), var(--primary-color));
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .signup-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(67, 233, 123, 0.3);
+        }
+
+        .signup-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Error Message */
+        .error-message {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            color: var(--error-color);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Login Link */
+        .login-link {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e1e5e9;
+        }
+
+        .login-link p {
+            color: var(--light-text);
+            margin-bottom: 0.5rem;
+        }
+
+        .login-link a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background: #343a40;
+            color: white;
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+
+        footer h5 {
+            color: #ffc107;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        footer a:hover {
+            color: #ffc107;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .signup-card {
+                margin: 1rem;
+                padding: 2rem;
+            }
+            
+            nav {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .signup-card {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Form Grid for better layout */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a class="navbar-brand" href="/">
+            <img src="/img/favicon.png" alt="logo">
+            PNPh <span style="color: #ff8c00; font-family: Poppins, sans-serif;"> Lost and Found</span>
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 1rem;">
+           
+            <a href="/login" class="auth-link"><i class="bi bi-box-arrow-in-right"></i> Login</a>
+            <a href="/signup" class="auth-link"><i class="bi bi-person-plus"></i> Signup</a>
+        </div>
+    </nav>
+
+    <!-- Signup Container -->
+    <div class="signup-container">
+        <div class="signup-card">
+            <div class="signup-header">
+                <div class="signup-icon">
+                    <i class="bi bi-person-plus"></i>
+                </div>
+                <h1>Join Our Community</h1>
+                <p>Create your account to start reporting lost items</p>
+            </div>
+
+            <% if (error) { %>
+                <div class="error-message">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    <%= error %>
+                </div>
+            <% } %>
+
+            <form action="/signup" method="POST">
+                <div class="form-group">
+                    <label for="full_name">
+                        <i class="bi bi-person"></i> Full Name
+                    </label>
+                    <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="username">
+                            <i class="bi bi-person-badge"></i> Username
+                        </label>
+                        <input type="text" id="username" name="username" placeholder="Choose a username" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="room_num">
+                            <i class="bi bi-house-door"></i> Room Number
+                        </label>
+                        <input type="text" id="room_num" name="room_num" placeholder="Enter room number" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">
+                        <i class="bi bi-envelope"></i> Email Address
+                    </label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="bi bi-lock"></i> Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Create a strong password" required>
+                </div>
+
+                <button type="submit" class="signup-btn">
+                    <i class="bi bi-person-plus"></i> Create Account
+                </button>
+            </form>
+
+            <div class="login-link">
+                <p>Already have an account?</p>
+                <a href="/login">
+                    <i class="bi bi-box-arrow-in-right"></i> Sign In
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+     <footer class="bg-dark text-white pt-1 pb-1 mt-0">
+        <div class="container text-md-left">
+          <div class="row text-md-left">
+            <!-- Brand and Description -->
+            <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">PNPh Lost and Found</h6>
+              <p class="mb-0 small">
+                Reuniting people with their lost items. Fast, easy, and secure.
+              </p>
+            </div>
+      
+            <!-- Quick Links -->
+            <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Quick Links</h6>
+              <p class="mb-0 small"><a href="/" class="text-white text-decoration-none">Home</a></p>
+              <p class="mb-0 small"><a href="/itemlist" class="text-white text-decoration-none">Items</a></p>
+              <p class="mb-0 small"><a href="/itemadd" class="text-white text-decoration-none">Report Lost</a></p>
+              <p class="mb-0 small"><a href="/itemupdate" class="text-white text-decoration-none">Update Item</a></p>
+            </div>
+      
+            <!-- Contact -->
+            <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-0">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Contact</h6>
+              <p class="mb-0 small"><i class="bi bi-envelope me-1"></i> group3@findmystuff.com</p>
+              <p class="mb-0 small"><i class="bi bi-telephone me-1"></i> +123 456 7890</p>
+              <p class="mb-0 small"><i class="bi bi-geo-alt me-1"></i> Cebu, City</p>
+            </div>
+      
+            <!-- Social -->
+            <div class="col-md-3 col-lg-4 col-xl-3 mx-auto mt-0 text-center">
+              <h6 class="text-uppercase mb-1 font-weight-bold text-warning">Follow Us</h6>
+              <a href="#" class="text-white me-2"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="text-white me-2"><i class="bi bi-twitter"></i></a>
+              <a href="#" class="text-white me-2"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="text-white"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+      
+          <hr class="mb-0 mt-1" style="border-color: rgba(255,255,255,0.1);">
+      
+          <div class="row align-items-center">
+            <div class="col-md-7 col-lg-8">
+              <p class="text-center text-md-start mb-0 small">
+                © <%= new Date().getFullYear() %> FindMyStuff. All Rights Reserved.
+              </p>
+            </div>
+            <div class="col-md-5 col-lg-4">
+              <p class="text-center text-md-end mb-0 small">
+                <a href="#" class="text-warning text-decoration-none">Privacy Policy</a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

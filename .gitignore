@@ -1,0 +1,3 @@
+node_modules/
+itemdb.sql
+*.env
